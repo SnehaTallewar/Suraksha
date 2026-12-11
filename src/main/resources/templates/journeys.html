@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Journeys | Suraksha</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f7f6ff;
+            color: #292640;
+        }
+
+        .navbar {
+            background: #ffffff;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 12px rgba(50, 40, 100, 0.07);
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 750;
+            color: #6c63ff;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 17px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .back-button {
+            color: #5148cf;
+            background: #efedff;
+        }
+
+        .back-button:hover {
+            background: #e1deff;
+        }
+
+        .add-button {
+            color: #ffffff;
+            background: #6c63ff;
+        }
+
+        .add-button:hover {
+            background: #574ee8;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1050px;
+            margin: 38px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+            color: #302b50;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #77738e;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .journey-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .journey-card {
+            background: #ffffff;
+            border: 1px solid #eae7ff;
+            border-radius: 15px;
+            padding: 23px;
+            box-shadow: 0 5px 18px rgba(62, 50, 120, 0.05);
+        }
+
+        .journey-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .journey-header h2 {
+            font-size: 19px;
+            margin: 0;
+            color: #302b50;
+        }
+
+        .journey-number {
+            font-size: 12px;
+            color: #88839f;
+            margin-top: 6px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            flex-shrink: 0;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .status-ongoing {
+            background: #e5f5eb;
+            color: #237344;
+        }
+
+        .status-overdue {
+            background: #fff0d5;
+            color: #8a5100;
+        }
+
+        .status-completed {
+            background: #efedff;
+            color: #5148cf;
+        }
+
+        .status-cancelled {
+            background: #f0eff3;
+            color: #6b6876;
+        }
+
+        .location-block {
+            margin-bottom: 18px;
+        }
+
+        .location-label {
+            display: block;
+            color: #858099;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .location-value {
+            color: #302b50;
+            font-size: 15px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .route-line {
+            border-left: 2px dashed #d5d0ff;
+            padding-left: 15px;
+            margin-left: 5px;
+        }
+
+        .journey-info {
+            background: #f8f7ff;
+            border-radius: 10px;
+            padding: 13px;
+            margin-top: 18px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 7px 0;
+            font-size: 13px;
+        }
+
+        .info-label {
+            color: #77738e;
+        }
+
+        .info-value {
+            color: #383353;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .overdue-alert {
+            background: #fff3cd;
+            color: #664d03;
+            border: 1px solid #ffecb5;
+            border-left: 5px solid #e0a800;
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 18px;
+        }
+
+        .overdue-alert strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .overdue-alert p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .end-journey-form {
+            margin-top: 18px;
+        }
+
+        .end-journey-button {
+            width: 100%;
+            padding: 12px 16px;
+            background: #6c63ff;
+            color: #ffffff;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .end-journey-button:hover {
+            background: #574ee8;
+        }
+
+        .completed-note {
+            margin-top: 17px;
+            padding: 11px;
+            background: #f0edff;
+            border-radius: 8px;
+            color: #5148cf;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .empty-state {
+            background: #ffffff;
+            border: 1px dashed #d5d0ff;
+            border-radius: 15px;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h2 {
+            margin: 0 0 10px;
+            color: #302b50;
+            font-size: 21px;
+        }
+
+        .empty-state p {
+            color: #77738e;
+            font-size: 14px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            color: #918ca6;
+            font-size: 12px;
+            padding: 28px 15px;
+        }
+		.delete-btn {
+		    background-color: #fff;
+		    color: #d9534f;
+		    border: 1px solid #d9534f;
+		    padding: 8px 16px;
+		    border-radius: 8px;
+		    cursor: pointer;
+		    font-size: 14px;
+		    font-weight: 500;
+		}
+
+		.delete-btn:hover {
+		    background-color: #d9534f;
+		    color: white;
+		}
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .container {
+                width: 90%;
+                margin: 27px auto;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .journey-card {
+                padding: 18px;
+            }
+
+            .nav-actions {
+                width: 100%;
+            }
+
+            .nav-actions .button {
+                text-align: center;
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+	<div th:replace="~{fragments/overdue-alert :: overdueAlert}"></div>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="brand">Suraksha</div>
+
+        <div class="nav-actions">
+            <a class="button back-button"
+               th:href="@{/dashboard}">
+                ← Back to Dashboard
+            </a>
+
+            <a class="button add-button"
+               th:href="@{/add-journey}">
+                + Start a Journey
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <div class="page-heading">
+            <h1>My Journeys</h1>
+            <p>
+                Keep track of your trips and stay connected
+                with your trusted contacts.
+            </p>
+        </div>
+
+        <!-- Journey Cards -->
+        <div class="journey-list"
+             th:if="${journeys != null and !journeys.isEmpty()}">
+
+            <div class="journey-card"
+                 th:each="journey : ${journeys}">
+
+                <!-- Card Header -->
+                <div class="journey-header">
+                    <div>
+                        <h2>Journey Details</h2>
+                        <div class="journey-number">
+                            Journey ID:
+                            <span th:text="${journey.journeyId}">1</span>
+                        </div>
+                    </div>
+
+                    <span class="status-badge"
+                          th:classappend="${journey.journeyStatus == 'OVERDUE'
+                              ? ' status-overdue'
+                              : (journey.journeyStatus == 'COMPLETED'
+                              ? ' status-completed'
+                              : (journey.journeyStatus == 'CANCELLED'
+                              ? ' status-cancelled'
+                              : ' status-ongoing'))}"
+                          th:text="${journey.journeyStatus}">
+                        ONGOING
+                    </span>
+                </div>
+
+                <!-- Start and End Locations -->
+                <div class="route-line">
+
+                    <div class="location-block">
+                        <span class="location-label">
+                            STARTING LOCATION
+                        </span>
+
+                        <div class="location-value"
+                             th:text="${journey.startLocation}">
+                            Starting location
+                        </div>
+                    </div>
+
+                    <div class="location-block">
+                        <span class="location-label">
+                            DESTINATION
+                        </span>
+
+                        <div class="location-value"
+                             th:text="${journey.endLocation}">
+                            Destination
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Journey Times -->
+                <div class="journey-info">
+
+                    <div class="info-row">
+                        <span class="info-label">
+                            Started at
+                        </span>
+
+                        <span class="info-value"
+                              th:text="${journey.startTime}">
+                            Start time
+                        </span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">
+                            Expected arrival
+                        </span>
+
+                        <span class="info-value"
+                              th:text="${journey.expected_end_time}">
+                            Expected arrival time
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Overdue Warning -->
+                <div class="overdue-alert"
+                     th:if="${journey.journeyStatus == 'OVERDUE'}">
+
+                    <strong>
+                        ⚠️ Journey Overdue
+                    </strong>
+
+                    <p>
+                        Your expected arrival time has passed.
+                        Please confirm that you are safe. If you have
+                        reached your destination, select End Journey
+                        below. Your trusted contacts may also have
+                        received an SMS alert.
+                    </p>
+
+                </div>
+
+
+				<!-- End Journey: ONGOING or OVERDUE -->
+				<form class="end-journey-form"
+				      th:if="${journey.journeyStatus == 'ONGOING'
+				          or journey.journeyStatus == 'OVERDUE'}"
+				      th:action="@{/end-journey}"
+				      method="post">
+
+				    <input type="hidden"
+				           name="journeyId"
+				           th:value="${journey.journeyId}">
+
+				    <button type="submit"
+				            class="end-journey-button">
+				        End Journey
+				    </button>
+				</form>
+
+				<!-- Delete Journey: available for EVERY status -->
+				<form class="delete-journey-form"
+				      th:action="@{/delete-journey}"
+				      method="post"
+				      onsubmit="return confirm('Are you sure you want to permanently delete this journey?');">
+
+				    <input type="hidden"
+				           name="journeyId"
+				           th:value="${journey.journeyId}">
+
+				    <button type="submit" class="delete-btn">
+				        Delete Journey
+				    </button>
+				</form>
+
+				<!-- Completed Journey -->
+				<div class="completed-note"
+				     th:if="${journey.journeyStatus == 'COMPLETED'}">
+				    ✓ Journey completed
+				</div>
+
+				<!-- Cancelled Journey -->
+				<div class="completed-note"
+				     th:if="${journey.journeyStatus == 'CANCELLED'}">
+				    Journey cancelled
+				</div>
+
+
+            
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        Suraksha | Your safety matters.
+    </footer>
+	<script th:src="@{/js/overdue-alert.js}"></script>
+</body>
+
+</html>

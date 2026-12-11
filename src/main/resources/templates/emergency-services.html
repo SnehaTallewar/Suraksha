@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby Police Stations | Suraksha</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple: #7165d9;
+            --purple-dark: #5549bd;
+            --purple-light: #f0edff;
+            --ink: #292744;
+            --muted: #858198;
+            --background: #faf9fd;
+            --border: #eeebf4;
+            --white: #ffffff;
+            --green: #287c59;
+            --green-light: #edf7f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            background: var(--background);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .topbar {
+            height: 76px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .brand-mark {
+            width: 37px;
+            height: 37px;
+            border-radius: 12px;
+            background: var(--purple-light);
+            color: var(--purple);
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+        }
+
+        .back-link {
+            color: #6d6880;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--purple);
+        }
+
+        .page {
+            width: min(1040px, 88%);
+            margin: 44px auto 70px;
+        }
+
+        .eyebrow {
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        h1 {
+            font-size: clamp(27px, 4vw, 36px);
+            letter-spacing: -1.4px;
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 540px;
+        }
+
+        .location-note {
+            flex-shrink: 0;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 15px;
+            color: #77718d;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .location-note strong {
+            display: block;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .emergency-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #fff8f6;
+            border: 1px solid #f3e3df;
+            border-radius: 15px;
+            padding: 20px 23px;
+            margin-bottom: 37px;
+        }
+
+        .emergency-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .emergency-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: #fbe8e3;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            color: #b65040;
+            font-size: 20px;
+        }
+
+        .emergency-info h2 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            letter-spacing: -0.2px;
+        }
+
+        .emergency-info p {
+            color: #897b79;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .emergency-button {
+            flex-shrink: 0;
+            background: #a9483c;
+            color: white;
+            border-radius: 9px;
+            padding: 11px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .emergency-button:hover {
+            background: #87392f;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-caption {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .search-button {
+            border: 0;
+            background: var(--purple);
+            color: white;
+            border-radius: 10px;
+            padding: 12px 17px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .search-button:hover {
+            background: var(--purple-dark);
+            transform: translateY(-1px);
+        }
+
+        .search-button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
+        .results-status {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 15px 0 18px;
+            line-height: 1.7;
+        }
+
+        .station-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .station-card {
+            min-width: 0;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .station-card:hover {
+            border-color: #d9d2f7;
+            box-shadow: 0 7px 24px rgba(66, 52, 125, 0.045);
+        }
+
+        .station-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 17px;
+        }
+
+        .station-icon {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 41px;
+            height: 41px;
+            border-radius: 12px;
+            background: var(--purple-light);
+            color: var(--purple);
+            font-size: 18px;
+        }
+
+        .station-name {
+            font-size: 15px;
+            line-height: 1.5;
+            letter-spacing: -0.25px;
+            overflow-wrap: anywhere;
+        }
+
+        .distance {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--purple);
+            background: #f5f2ff;
+            border-radius: 5px;
+            padding: 4px 7px;
+        }
+
+        .station-address {
+            display: flex;
+            gap: 9px;
+            color: #827d94;
+            font-size: 12px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+            padding: 14px 0;
+            border-top: 1px solid #f3f1f7;
+        }
+
+        .address-symbol {
+            color: #a19bb5;
+            flex-shrink: 0;
+        }
+
+        .station-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .call-link {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        .call-link:hover {
+            background: #dff0e5;
+        }
+
+        .map-link {
+            background: #f4f2fa;
+            color: #69627f;
+        }
+
+        .map-link:hover {
+            background: #ebe7f5;
+        }
+
+        .no-phone {
+            align-self: center;
+            color: #9993a7;
+            font-size: 11px;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #ded8ee;
+            border-radius: 14px;
+            padding: 35px 22px;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state h3 {
+            font-size: 15px;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            max-width: 430px;
+            margin: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: #a09aad;
+            font-size: 11px;
+            line-height: 1.8;
+            padding-top: 35px;
+        }
+
+        @media (max-width: 700px) {
+            .topbar {
+                height: 68px;
+                padding: 0 6%;
+            }
+
+            .page {
+                width: 88%;
+                margin-top: 30px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .location-note {
+                width: 100%;
+            }
+
+            .emergency-strip {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 18px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .station-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a th:href="@{/dashboard}" class="brand" style="color: inherit;">
+        <span class="brand-mark">S</span>
+        <span>suraksha</span>
+    </a>
+
+    <a th:href="@{/dashboard}" class="back-link">← Dashboard</a>
+</header>
+
+<main class="page">
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Your safety, closer to home</p>
+            <h1>Police stations nearby.</h1>
+            <p class="subtitle">
+                Find local police stations around your last saved location.
+                Check available contact details and get directions when you need them.
+            </p>
+        </div>
+
+        <div class="location-note">
+            <strong>⌖ Saved location</strong>
+            Using your latest shared coordinates
+        </div>
+    </section>
+
+    <section class="emergency-strip">
+        <div class="emergency-info">
+            <div class="emergency-icon">✳</div>
+            <div>
+                <h2>Need help right now?</h2>
+                <p>For emergencies in India, call 112. You don't need to search first.</p>
+            </div>
+        </div>
+
+        <a href="tel:112" class="emergency-button">Call 112&nbsp; ↗</a>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <div>
+                <h2>Police stations</h2>
+                <p class="section-caption">Places within approximately 5 km of your saved location</p>
+            </div>
+
+            <button
+                type="button"
+                id="find-stations-button"
+                class="search-button"
+                onclick="findNearbyPoliceStations()">
+                Find stations&nbsp; →
+            </button>
+        </div>
+
+        <p id="status-message" class="results-status" role="status" aria-live="polite">
+            Select “Find stations” to load nearby results.
+        </p>
+
+        <div id="police-results" class="station-grid"></div>
+    </section>
+
+    <footer class="footer">
+        <p>Suraksha · Community safety and emergency response</p>
+        <p>Location and station information may not always be up to date. Verify details when possible.</p>
+        <p>Map data © OpenStreetMap contributors · Places data provided by Geoapify</p>
+    </footer>
+
+</main>
+
+<script>
+    async function findNearbyPoliceStations() {
+        const results = document.getElementById("police-results");
+        const status = document.getElementById("status-message");
+        const button = document.getElementById("find-stations-button");
+
+        results.replaceChildren();
+        status.textContent = "Looking for police stations nearby...";
+        button.disabled = true;
+        button.textContent = "Searching...";
+
+        try {
+            const response = await fetch("/api/emergency-services");
+            const data = await response.json();
+
+            if (!response.ok) {
+                showEmptyState(
+                    "Location unavailable",
+                    data.error || "Please share your location from the dashboard and try again."
+                );
+                status.textContent = "We couldn't complete the search.";
+                return;
+            }
+
+            if (!Array.isArray(data) || data.length === 0) {
+                showEmptyState(
+                    "No stations found nearby",
+                    "We couldn't find stations in the current search area. You can still call 112 in an emergency."
+                );
+                status.textContent = "No results found.";
+                return;
+            }
+
+            status.textContent = data.length +
+                (data.length === 1
+                    ? " station found near your saved location."
+                    : " stations found near your saved location.");
+
+            data.forEach(function(station) {
+                results.appendChild(createStationCard(station));
+            });
+
+        } catch (error) {
+            showEmptyState(
+                "Couldn't load stations",
+                "Please check your connection and try again in a moment."
+            );
+            status.textContent = "The search could not be completed.";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Find stations  →";
+        }
+    }
+
+    function createStationCard(station) {
+        const card = document.createElement("article");
+        card.className = "station-card";
+
+        const top = document.createElement("div");
+        top.className = "station-top";
+
+        const icon = document.createElement("div");
+        icon.className = "station-icon";
+        icon.textContent = "⌂";
+
+        const heading = document.createElement("div");
+        const name = document.createElement("h3");
+        name.className = "station-name";
+        name.textContent = station.name || "Police Station";
+        heading.appendChild(name);
+
+        const distanceValue = Number(station.distanceKm);
+
+        if (station.distanceKm !== null &&
+            station.distanceKm !== undefined &&
+            Number.isFinite(distanceValue)) {
+            const distance = document.createElement("span");
+            distance.className = "distance";
+            distance.textContent = distanceValue.toFixed(2) + " km away";
+            heading.appendChild(distance);
+        }
+
+        top.append(icon, heading);
+        card.appendChild(top);
+
+        const address = document.createElement("div");
+        address.className = "station-address";
+
+        const symbol = document.createElement("span");
+        symbol.className = "address-symbol";
+        symbol.textContent = "⌖";
+
+        const addressText = document.createElement("span");
+        addressText.textContent =
+            station.address || "Address not available";
+
+        address.append(symbol, addressText);
+        card.appendChild(address);
+
+        const actions = document.createElement("div");
+        actions.className = "station-actions";
+
+        if (station.phone && station.phone.trim() !== "") {
+            const call = document.createElement("a");
+            call.className = "action-link call-link";
+            call.textContent = "Call station  ↗";
+            call.href = "tel:" + station.phone.replace(/[^\d+]/g, "");
+            actions.appendChild(call);
+        } else {
+            const noPhone = document.createElement("span");
+            noPhone.className = "no-phone";
+            noPhone.textContent = "Phone number unavailable";
+            actions.appendChild(noPhone);
+        }
+
+        if (station.mapUrl) {
+            const map = document.createElement("a");
+            map.className = "action-link map-link";
+            map.textContent = "Directions  ↗";
+            map.href = station.mapUrl;
+            map.target = "_blank";
+            map.rel = "noopener noreferrer";
+            actions.appendChild(map);
+        }
+
+        card.appendChild(actions);
+        return card;
+    }
+
+    function showEmptyState(titleText, messageText) {
+        const results = document.getElementById("police-results");
+        results.replaceChildren();
+
+        const container = document.createElement("div");
+        container.className = "empty-state";
+
+        const title = document.createElement("h3");
+        title.textContent = titleText;
+
+        const message = document.createElement("p");
+        message.textContent = messageText;
+
+        container.append(title, message);
+        results.appendChild(container);
+    }
+</script>
+
+</body>
+</html>

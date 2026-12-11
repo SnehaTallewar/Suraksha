@@ -1,0 +1,85 @@
+
+<div th:fragment="overdueAlert">
+
+    <style>
+        #suraksha-overdue-alert {
+            display: none;
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            width: min(420px, calc(100% - 32px));
+            background: #fff8e8;
+            color: #553d08;
+            border: 1px solid #f0d28b;
+            border-left: 5px solid #d99a00;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 8px 30px rgba(35, 25, 60, 0.18);
+            z-index: 99999;
+        }
+
+        #suraksha-overdue-alert .alert-heading {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        #suraksha-overdue-alert p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 6px 0;
+        }
+
+        #suraksha-overdue-alert .alert-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        #suraksha-overdue-alert a,
+        #suraksha-overdue-alert button {
+            border: 0;
+            border-radius: 7px;
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        #suraksha-overdue-alert .view-journeys {
+            background: #6c63ff;
+            color: white;
+        }
+
+        #suraksha-overdue-alert .dismiss-alert {
+            background: #eeeaf9;
+            color: #40375f;
+        }
+    </style>
+
+    <div id="suraksha-overdue-alert" role="alert" aria-live="assertive">
+        <div class="alert-heading">
+            ⚠️ Suraksha Safety Alert
+        </div>
+
+        <p id="suraksha-overdue-message">
+            You have a journey that has passed its expected arrival time.
+        </p>
+
+        <p id="suraksha-overdue-destinations"></p>
+
+        <div class="alert-actions">
+            <a class="view-journeys" th:href="@{/journeys}">
+                View Journeys
+            </a>
+
+            <button type="button"
+                    class="dismiss-alert"
+                    id="dismiss-suraksha-alert">
+                Dismiss
+            </button>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trusted Contacts - Suraksha</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #6C63FF;
+            color: #514653;
+        }
+
+        .contacts-page {
+            min-height: 100vh;
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contacts-window {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 650px;
+            display: flex;
+            overflow: hidden;
+            background: #F8F2F3;
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(49, 43, 110, 0.25);
+        }
+
+        /* SIDEBAR */
+
+        .contacts-sidebar {
+            width: 210px;
+            flex-shrink: 0;
+            padding: 32px 18px;
+            background: #E5D8DE;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            padding: 0 12px;
+            margin-bottom: 35px;
+            color: #514653;
+            font-size: 21px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .brand span {
+            color: #6C63FF;
+        }
+
+        .mini-profile {
+            padding: 12px;
+            margin-bottom: 28px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mini-avatar {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #6C63FF;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .mini-profile-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .mini-profile-text span {
+            color: #958691;
+            font-size: 9px;
+        }
+
+        .mini-profile-text strong {
+            margin-top: 2px;
+            color: #554955;
+            font-size: 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* NAVIGATION */
+
+        .side-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .side-nav a {
+            padding: 11px 12px;
+            border-radius: 9px;
+            color: #756674;
+            text-decoration: none;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s ease;
+        }
+
+        .side-nav a:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .side-nav a.active {
+            background: #F8F2F3;
+            color: #514653;
+            font-weight: 600;
+        }
+
+        .side-icon {
+            width: 17px;
+            text-align: center;
+            color: #6C63FF;
+            font-size: 13px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 12px;
+        }
+
+        .sidebar-bottom a {
+            color: #81717D;
+            text-decoration: none;
+            font-size: 10px;
+        }
+
+        /* MAIN */
+
+        .contacts-main {
+            flex: 1;
+            padding: 42px 48px;
+            overflow-y: auto;
+        }
+
+        /* HEADER */
+
+        .contacts-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            color: #403740;
+            font-size: 27px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .header-text p {
+            margin: 8px 0 0;
+            color: #9A8D97;
+            font-size: 11px;
+        }
+
+        .header-badge {
+            padding: 8px 13px;
+            border-radius: 20px;
+            background: #EAE3F2;
+            color: #6C63FF;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        /* SAFETY BANNER */
+
+        .safety-banner {
+            margin-bottom: 28px;
+            padding: 18px 20px;
+            border-radius: 15px;
+            background: #6C63FF;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.18);
+        }
+
+        .safety-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .safety-banner-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .safety-banner-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .safety-banner-text strong {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .safety-banner-text span {
+            margin-top: 3px;
+            font-size: 9px;
+            opacity: 0.78;
+        }
+
+        /* LIST HEADER */
+
+        .list-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 13px;
+        }
+
+        .list-header h2 {
+            margin: 0;
+            color: #554955;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .list-header span {
+            color: #A1959E;
+            font-size: 9px;
+        }
+
+        /* CONTACT LIST */
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* CONTACT ROW */
+
+        .contact-row {
+            min-height: 78px;
+            padding: 12px 15px;
+            border-radius: 14px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 5px 18px rgba(54, 47, 60, 0.06);
+            transition: 0.2s ease;
+        }
+
+        .contact-row:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 25px rgba(54, 47, 60, 0.10);
+        }
+
+        /* AVATAR */
+
+        .contact-avatar {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #E9E2ED;
+            color: #6C63FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* CONTACT DETAILS */
+
+        .contact-details {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-details strong {
+            color: #514653;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .contact-details .relationship {
+            margin-top: 4px;
+            color: #9A8D97;
+            font-size: 9px;
+        }
+
+        .contact-details .phone {
+            margin-top: 5px;
+            color: #B0A4AC;
+            font-size: 9px;
+        }
+
+        /* ACTION BUTTONS */
+
+        .contact-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .action-button {
+            height: 34px;
+            padding: 0 12px;
+            border: none;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 9px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        /* CALL */
+
+        .call-button {
+            background: #EAE6F5;
+            color: #6C63FF;
+        }
+
+        .call-button:hover {
+            background: #6C63FF;
+            color: white;
+        }
+
+        /* WHATSAPP */
+
+        .whatsapp-button {
+            background: #E8F3EC;
+            color: #4D8B61;
+        }
+
+        .whatsapp-button:hover {
+            background: #D8EBDD;
+            color: #39734C;
+        }
+
+        /* ADD CONTACT */
+
+        .add-contact {
+            width: 100%;
+            min-height: 68px;
+            margin-top: 4px;
+            padding: 10px 15px;
+            border: 1.5px dashed #C9BBC6;
+            border-radius: 14px;
+            background: transparent;
+            color: #6C63FF;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: 0.2s ease;
+        }
+
+        .add-contact:hover {
+            background: #EEE8ED;
+            border-color: #6C63FF;
+            transform: translateY(-1px);
+        }
+
+        .add-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #6C63FF;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 300;
+        }
+
+        .add-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .add-text strong {
+            color: #6C63FF;
+            font-size: 11px;
+        }
+
+        .add-text span {
+            margin-top: 4px;
+            color: #A2969F;
+            font-size: 9px;
+        }
+
+        .add-arrow {
+            color: #6C63FF;
+            font-size: 18px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-contacts {
+            padding: 38px 20px;
+            border-radius: 14px;
+            background: #F1E9EC;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: #DDD2DA;
+            color: #6C63FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .empty-contacts h3 {
+            margin: 0;
+            color: #625562;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .empty-contacts p {
+            max-width: 300px;
+            margin: 7px auto 0;
+            color: #A2969F;
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        /* BACK */
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #35A5BD;
+            text-decoration: none;
+            font-size: 10px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            .contacts-page {
+                padding: 15px;
+            }
+
+            .contacts-window {
+                min-height: auto;
+                flex-direction: column;
+            }
+
+            .contacts-sidebar {
+                width: 100%;
+                padding: 18px 20px;
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .brand {
+                margin: 0 20px 0 0;
+            }
+
+            .mini-profile {
+                margin: 0;
+                flex: 1;
+            }
+
+            .side-nav,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .contacts-main {
+                padding: 30px 25px;
+            }
+        }
+		.delete-btn {
+		    background-color: #fff;
+		    color: #d9534f;
+		    border: 1px solid #d9534f;
+		    padding: 8px 16px;
+		    border-radius: 8px;
+		    cursor: pointer;
+		    font-size: 14px;
+		    font-weight: 500;
+		}
+
+		.delete-btn:hover {
+		    background-color: #d9534f;
+		    color: white;
+		}
+        @media (max-width: 600px) {
+
+            .contacts-header {
+                align-items: flex-start;
+            }
+
+            .header-badge {
+                display: none;
+            }
+
+            .safety-banner {
+                align-items: flex-start;
+            }
+
+            .contact-row {
+                align-items: flex-start;
+                padding: 14px;
+            }
+
+            .contact-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-button {
+                width: 90px;
+            }
+        }
+
+		/* DELETE CONTACT ICON */
+
+		.delete-contact-form {
+		    display: flex;
+		    align-items: center;
+		    margin: 0;
+		}
+
+		.delete-icon-button {
+		    width: 34px;
+		    height: 34px;
+		    flex-shrink: 0;
+		    display: flex;
+		    align-items: center;
+		    justify-content: center;
+		    padding: 0;
+		    border: 1px solid #f0d8dc;
+		    border-radius: 50%;
+		    background: #fff5f5;
+		    color: #c45c68;
+		    cursor: pointer;
+		    transition: background 0.2s ease,
+		                color 0.2s ease,
+		                border-color 0.2s ease;
+		}
+
+		.delete-icon-button:hover {
+		    background: #c45c68;
+		    border-color: #c45c68;
+		    color: #ffffff;
+		}
+
+		.delete-icon-button:focus-visible {
+		    outline: 2px solid #6C63FF;
+		    outline-offset: 3px;
+		}
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="contacts-page">
+
+    <div class="contacts-window">
+
+        <!-- SIDEBAR -->
+
+        <aside class="contacts-sidebar">
+
+            <div class="brand">
+                Suraksa<span>.</span>
+            </div>
+
+            <div class="mini-profile">
+
+                <div class="mini-avatar">
+                    S
+                </div>
+
+                <div class="mini-profile-text">
+
+                    <span>Logged in as</span>
+
+                    <strong th:text="${userId}">
+                        User
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <nav class="side-nav">
+
+
+            <div class="sidebar-bottom">
+
+                <a href="/logout">
+                    ↪ &nbsp; Log out
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="contacts-main">
+
+            <header class="contacts-header">
+
+                <div class="header-text">
+
+                    <h1>
+                        Trusted Contacts
+                    </h1>
+
+                    <p>
+                        People Suraksha can reach when you need help.
+                    </p>
+
+                </div>
+
+                <div class="header-badge">
+                    ● PROTECTED
+                </div>
+
+            </header>
+
+
+            <!-- SAFETY BANNER -->
+
+            <div class="safety-banner">
+
+                <div class="safety-banner-left">
+
+                    <div class="safety-banner-icon">
+                        ♡
+                    </div>
+
+                    <div class="safety-banner-text">
+
+                        <strong>
+                            Your safety circle
+                        </strong>
+
+                        <span>
+                            Keep people you trust just one tap away.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT LIST HEADER -->
+
+            <div class="list-header">
+
+                <h2>
+                    YOUR CONTACTS
+                </h2>
+
+                <span th:text="${#lists.size(contacts) + ' contact(s)'}">
+                    0 contacts
+                </span>
+
+            </div>
+
+
+            <!-- CONTACTS -->
+
+            <div class="contact-list">
+
+                <!-- EXISTING CONTACT -->
+
+                <div
+                    class="contact-row"
+                    th:each="contact : ${contacts}">
+
+
+					<!-- DELETE CONTACT -->
+					<form class="delete-contact-form"
+					      th:action="@{/delete-contact}"
+					      method="post"
+					      onsubmit="return confirm('Delete this trusted contact?');">
+
+					    <input type="hidden"
+					           name="contactId"
+					           th:value="${contact.contact_id}" />
+
+					    <button type="submit"
+					            class="delete-icon-button"
+					            title="Delete contact"
+					            aria-label="Delete trusted contact">
+
+					        <svg xmlns="http://www.w3.org/2000/svg"
+					             width="16"
+					             height="16"
+					             viewBox="0 0 24 24"
+					             fill="none"
+					             stroke="currentColor"
+					             stroke-width="1.8"
+					             stroke-linecap="round"
+					             stroke-linejoin="round">
+
+					            <polyline points="3 6 5 6 21 6"></polyline>
+					            <path d="M19 6l-1 14H6L5 6"></path>
+					            <path d="M10 11v6"></path>
+					            <path d="M14 11v6"></path>
+					            <path d="M9 6V4h6v2"></path>
+					        </svg>
+					    </button>
+					</form>
+
+
+
+                    <div
+                        class="contact-avatar"
+                        th:text="${#strings.substring(contact.contact_name, 0, 1)}">
+
+                        A
+
+                    </div>
+
+
+                    <div class="contact-details">
+
+                        <strong
+                            th:text="${contact.contact_name}">
+
+                            Contact Name
+
+                        </strong>
+
+                        <span
+                            class="relationship"
+                            th:text="${contact.user_relationship}">
+
+                            Relationship
+
+                        </span>
+
+                        <span
+                            class="phone"
+                            th:text="${contact.contact_phone}">
+
+                            Phone Number
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="contact-actions">
+
+                        <!-- CALL -->
+
+                        <a
+                            class="action-button call-button"
+                            th:href="'tel:' + ${contact.contact_phone}">
+
+                            ☎ Call
+
+                        </a>
+
+
+                        <!-- WHATSAPP -->
+
+                        <a
+                            class="action-button whatsapp-button"
+                            th:href="'https://wa.me/' + ${contact.contact_phone}"
+                            target="_blank">
+
+                            💬 WhatsApp
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMPTY STATE -->
+
+                <div
+                    class="empty-contacts"
+                    th:if="${#lists.isEmpty(contacts)}">
+
+                    <div class="empty-icon">
+                        ♡
+                    </div>
+
+                    <h3>
+                        Your safety circle is empty
+                    </h3>
+
+                    <p>
+                        Add someone you trust so they're
+                        ready to help when you need them.
+                    </p>
+
+                </div>
+
+
+                <!-- ADD CONTACT -->
+
+                <a
+                    th:href="@{/add-contact}"
+                    class="add-contact">
+
+                    <div class="add-icon">
+                        +
+                    </div>
+
+                    <div class="add-text">
+
+                        <strong>
+                            Add Trusted Contact
+                        </strong>
+
+                        <span>
+                            Add someone you can rely on
+                        </span>
+
+                    </div>
+
+                    <div class="add-arrow">
+                        →
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- BACK -->
+
+            <a
+                th:href="@{/dashboard}"
+                class="back-link">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

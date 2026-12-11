@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nearby Safety | Suraksha</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        :root {
+            --purple: #6c5bd4;
+            --purple-dark: #5142ad;
+            --lavender: #f5f2ff;
+            --ink: #302b45;
+            --muted: #777188;
+            --border: #e9e4f7;
+            --red: #d94c5b;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f8f7fc;
+            color: var(--ink);
+        }
+
+        nav {
+            background: white;
+            padding: 16px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--purple);
+        }
+
+        nav a {
+            color: var(--purple-dark);
+            text-decoration: none;
+            font-weight: 650;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: 28px auto;
+            padding: 0 20px 35px;
+        }
+
+        .eyebrow {
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        h1 {
+            font-size: clamp(27px, 4vw, 36px);
+            margin: 8px 0;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            line-height: 1.65;
+            margin: 0;
+            max-width: 720px;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 22px 0;
+            padding: 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .toolbar label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        select, button, .button-link {
+            font: inherit;
+            font-size: 13px;
+            padding: 11px 14px;
+            border-radius: 9px;
+        }
+
+        select {
+            background: white;
+            color: var(--ink);
+            border: 1px solid #dcd5f1;
+        }
+
+        button, .button-link {
+            border: 0;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .primary {
+            color: white;
+            background: var(--purple);
+        }
+
+        .primary:hover { background: var(--purple-dark); }
+
+        .secondary {
+            background: #eeeaff;
+            color: var(--purple-dark);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 800;
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-detail {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(280px, 0.85fr)
+                                   minmax(0, 1.5fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .panel-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .panel-header p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 7px 0 0;
+        }
+
+        .incident-list {
+            padding: 10px 16px;
+            max-height: 520px;
+            overflow-y: auto;
+        }
+
+        .incident-card {
+            padding: 15px 4px;
+            border-bottom: 1px solid #f0edf7;
+        }
+
+        .incident-card:last-child { border-bottom: 0; }
+
+        .incident-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 10px;
+        }
+
+        .incident-type {
+            font-weight: 750;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .incident-distance {
+            white-space: nowrap;
+            color: var(--purple-dark);
+            background: var(--lavender);
+            border-radius: 20px;
+            padding: 5px 8px;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .incident-meta {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .view-map {
+            color: var(--purple-dark);
+            background: transparent;
+            padding: 8px 0 0;
+            font-size: 12px;
+        }
+
+        #map {
+            width: 100%;
+            height: 480px;
+            background: #eeebf5;
+        }
+
+        .map-footer {
+            padding: 13px 16px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .status {
+            padding: 13px 15px;
+            background: var(--lavender);
+            color: var(--purple-dark);
+            border-radius: 11px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .empty-state {
+            padding: 30px 12px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .empty-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .notice {
+            margin-top: 20px;
+            padding: 15px 17px;
+            border-radius: 12px;
+            background: #fff8e9;
+            border: 1px solid #f1e2bd;
+            color: #745a25;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 800px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .incident-list { max-height: 380px; }
+            #map { height: 390px; }
+        }
+
+        @media (max-width: 520px) {
+            main { padding: 0 13px 25px; }
+            nav { padding: 15px; }
+            .brand { font-size: 19px; }
+            .stats { gap: 8px; }
+            .stat { padding: 12px; }
+            .stat-value { font-size: 23px; }
+            .stat-label { font-size: 11px; }
+            .toolbar { align-items: stretch; }
+            .toolbar button, .toolbar select { flex: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">🛡 Suraksha</div>
+    <a th:href="@{/dashboard}">← Dashboard</a>
+</nav>
+
+<main>
+    <div class="eyebrow">Your personal safety overview</div>
+    <h1>Nearby Safety</h1>
+    <p class="subtitle">
+        Explore community-reported incidents around your location.
+        Check the distance, incident category and report date before
+        planning your route.
+    </p>
+
+    <div class="toolbar">
+        <label for="radius">Search radius</label>
+        <select id="radius">
+            <option value="1">Within 1 km</option>
+            <option value="5" selected>Within 5 km</option>
+            <option value="10">Within 10 km</option>
+            <option value="25">Within 25 km</option>
+            <option value="100">All nearby data (100 km)</option>
+        </select>
+
+        <button class="primary" id="locationButton">
+            ◎ Use my location
+        </button>
+
+        <button class="secondary" id="refreshButton">
+            ↻ Refresh reports
+        </button>
+
+        <a class="button-link secondary" th:href="@{/report-incident}">
+            + Report incident
+        </a>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite">
+        Loading incident reports...
+    </div>
+
+    <section class="stats" aria-label="Nearby incident summary">
+        <div class="stat">
+            <div class="stat-label">Reports in selected radius</div>
+            <div class="stat-value" id="nearbyCount">--</div>
+            <div class="stat-detail">Community-submitted reports</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">Reported in the last 7 days</div>
+            <div class="stat-value" id="recentCount">--</div>
+            <div class="stat-detail">Within the selected radius</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">Your map location</div>
+            <div class="stat-value" id="locationLabel"
+                 style="font-size:20px">Vellore</div>
+            <div class="stat-detail" id="locationDetail">
+                Default map center until GPS is available
+            </div>
+        </div>
+    </section>
+
+    <div class="content-grid">
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Incidents near you</h2>
+                <p id="listSubtitle">
+                    Reports within your selected search radius, sorted by distance.
+                </p>
+            </div>
+
+            <div class="incident-list" id="incidentList">
+                <div class="empty-state">Loading reports...</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Explore the map</h2>
+                <p>
+                    Purple marker: your selected location.
+                    Red markers: community incident reports.
+                </p>
+            </div>
+
+            <div id="map" aria-label="Map showing your location and nearby incident reports"></div>
+
+            <div class="map-footer" id="mapFooter">
+                The map will show incident reports within your selected radius.
+            </div>
+        </section>
+    </div>
+
+    <div class="notice">
+        <strong>Important:</strong> These are community-submitted reports and
+        may be unverified. A report does not prove that a crime occurred or
+        that an entire area is dangerous. An area with no reports is not
+        necessarily safe. If you are in immediate danger, contact local
+        emergency services.
+    </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const DEFAULT_LOCATION = {
+        lat: 12.9165,
+        lon: 79.1325
+    };
+
+    let userLocation = { ...DEFAULT_LOCATION };
+    let usingGPS = false;
+    let allIncidents = [];
+
+    const map = L.map('map').setView(
+        [DEFAULT_LOCATION.lat, DEFAULT_LOCATION.lon], 13
+    );
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // FeatureGroup supports getBounds(), unlike a basic LayerGroup.
+    const markerLayer = L.featureGroup().addTo(map);
+
+    const userMarker = L.circleMarker(
+        [userLocation.lat, userLocation.lon],
+        {
+            radius: 9,
+            color: '#5142ad',
+            fillColor: '#8b7cf6',
+            fillOpacity: 1,
+            weight: 3
+        }
+    ).addTo(map).bindPopup('Selected location');
+
+    const radiusCircle = L.circle(
+        [userLocation.lat, userLocation.lon],
+        {
+            radius: 5000,
+            color: '#8b7cf6',
+            weight: 1,
+            fillColor: '#b6aaff',
+            fillOpacity: 0.08,
+            interactive: false
+        }
+    ).addTo(map);
+
+    const statusBox = document.getElementById('status');
+    const incidentList = document.getElementById('incidentList');
+
+    function formatDate(value) {
+        if (!value) return 'Date not provided';
+
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return 'Date not available';
+
+        return date.toLocaleString();
+    }
+
+    function getDistanceKm(lat1, lon1, lat2, lon2) {
+        const toRadians = degrees => degrees * Math.PI / 180;
+        const earthRadiusKm = 6371;
+
+        const dLat = toRadians(lat2 - lat1);
+        const dLon = toRadians(lon2 - lon1);
+
+        const a =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos(toRadians(lat1)) *
+            Math.cos(toRadians(lat2)) *
+            Math.sin(dLon / 2) ** 2;
+
+        return earthRadiusKm * 2 *
+            Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function updateLocationDisplay() {
+        document.getElementById('locationLabel').textContent =
+            usingGPS ? 'Your location' : 'Vellore';
+
+        document.getElementById('locationDetail').textContent =
+            usingGPS
+                ? 'Using your current GPS coordinates'
+                : 'Using the default map center. Enable GPS for nearby results.';
+    }
+
+    function updateMapCenter() {
+        const radiusKm = Number(document.getElementById('radius').value);
+
+        userMarker.setLatLng([userLocation.lat, userLocation.lon]);
+        radiusCircle.setLatLng([userLocation.lat, userLocation.lon]);
+        radiusCircle.setRadius(radiusKm * 1000);
+
+        map.setView(
+            [userLocation.lat, userLocation.lon],
+            radiusKm <= 5 ? 14 : radiusKm <= 10 ? 13 : 11
+        );
+    }
+
+    function createIncidentCard(incident) {
+        const card = document.createElement('article');
+        card.className = 'incident-card';
+
+        const top = document.createElement('div');
+        top.className = 'incident-top';
+
+        const type = document.createElement('div');
+        type.className = 'incident-type';
+        type.textContent = incident.incidentType || 'Reported incident';
+
+        const distance = document.createElement('span');
+        distance.className = 'incident-distance';
+        distance.textContent = incident.distanceKm < 1
+            ? Math.round(incident.distanceKm * 1000) + ' m away'
+            : incident.distanceKm.toFixed(1) + ' km away';
+
+        top.append(type, distance);
+
+        const meta = document.createElement('div');
+        meta.className = 'incident-meta';
+        meta.textContent =
+            'Incident date: ' + formatDate(incident.incidentTime) +
+            ' | Report submitted: ' + formatDate(incident.reportedAt);
+
+        const viewButton = document.createElement('button');
+        viewButton.className = 'view-map';
+        viewButton.textContent = 'View on map →';
+
+        viewButton.addEventListener('click', () => {
+            map.setView(
+                [incident.latitude, incident.longitude],
+                16
+            );
+
+            const marker = incident.marker;
+            if (marker) marker.openPopup();
+        });
+
+        card.append(top, meta, viewButton);
+        return card;
+    }
+
+    function renderIncidents() {
+        const radiusKm = Number(document.getElementById('radius').value);
+
+        const nearby = allIncidents
+            .filter(incident => incident.distanceKm <= radiusKm)
+            .sort((a, b) => a.distanceKm - b.distanceKm);
+
+        const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+
+        const recent = nearby.filter(incident => {
+            const value = incident.reportedAt || incident.incidentTime;
+            if (!value) return false;
+
+            const date = new Date(value);
+            return !Number.isNaN(date.getTime()) &&
+                   date.getTime() >= cutoff;
+        });
+
+        document.getElementById('nearbyCount').textContent = nearby.length;
+        document.getElementById('recentCount').textContent = recent.length;
+
+        document.getElementById('listSubtitle').textContent =
+            nearby.length + ' report(s) within ' + radiusKm +
+            ' km, sorted by distance.';
+
+        markerLayer.clearLayers();
+
+        nearby.forEach(incident => {
+            const marker = L.circleMarker(
+                [incident.latitude, incident.longitude],
+                {
+                    radius: 8,
+                    color: '#b93243',
+                    fillColor: '#e45b68',
+                    fillOpacity: 0.9,
+                    weight: 2
+                }
+            );
+
+            const popup = document.createElement('div');
+            const title = document.createElement('strong');
+            const date = document.createElement('p');
+            const distance = document.createElement('p');
+
+            title.textContent = incident.incidentType || 'Reported incident';
+            date.textContent = 'Incident date: ' + formatDate(incident.incidentTime);
+            distance.textContent = 'Distance: ' +
+                (incident.distanceKm < 1
+                    ? Math.round(incident.distanceKm * 1000) + ' m'
+                    : incident.distanceKm.toFixed(1) + ' km');
+
+            popup.append(title, date, distance);
+            marker.bindPopup(popup);
+            marker.addTo(markerLayer);
+            incident.marker = marker;
+        });
+
+        incidentList.replaceChildren();
+
+        if (nearby.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+
+            const icon = document.createElement('div');
+            icon.className = 'empty-icon';
+            icon.textContent = '📍';
+
+            const heading = document.createElement('strong');
+            heading.textContent = 'No reports in this radius';
+
+            const message = document.createElement('p');
+            message.textContent =
+                'Try a wider search radius, or check again later. ' +
+                'No reports does not mean an area is guaranteed safe.';
+
+            empty.append(icon, heading, message);
+            incidentList.appendChild(empty);
+        } else {
+            nearby.forEach(incident => {
+                incidentList.appendChild(createIncidentCard(incident));
+            });
+        }
+
+        document.getElementById('mapFooter').textContent =
+            nearby.length + ' report marker(s) shown within ' +
+            radiusKm + ' km of the selected location.';
+
+        if (markerLayer.getLayers().length > 0) {
+            const bounds = markerLayer.getBounds();
+
+            // Include the user's location when framing the results.
+            bounds.extend([userLocation.lat, userLocation.lon]);
+
+            map.fitBounds(bounds, {
+                padding: [30, 30],
+                maxZoom: 15
+            });
+        } else {
+            updateMapCenter();
+        }
+    }
+
+    async function loadIncidents() {
+        statusBox.textContent = 'Loading community incident reports...';
+        document.getElementById('refreshButton').disabled = true;
+
+        try {
+            const response = await fetch('/api/danger-zones', {
+                headers: { 'Accept': 'application/json' }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error || 'Unable to load incident reports.'
+                );
+            }
+
+            if (!Array.isArray(data)) {
+                throw new Error('The incident API returned an unexpected response.');
+            }
+
+            allIncidents = data
+                .map(incident => {
+                    const lat = Number(incident.latitude);
+                    const lon = Number(incident.longitude);
+
+                    if (!Number.isFinite(lat) || !Number.isFinite(lon) ||
+                        lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+                        return null;
+                    }
+
+                    return {
+                        ...incident,
+                        latitude: lat,
+                        longitude: lon,
+                        distanceKm: getDistanceKm(
+                            userLocation.lat,
+                            userLocation.lon,
+                            lat,
+                            lon
+                        )
+                    };
+                })
+                .filter(Boolean);
+
+            renderIncidents();
+
+            statusBox.textContent =
+                allIncidents.length +
+                ' valid incident report(s) loaded. ' +
+                (usingGPS
+                    ? 'Results are measured from your current location.'
+                    : 'Showing results from the default Vellore map center. Use your location for personalized nearby results.');
+        } catch (error) {
+            statusBox.textContent = error.message;
+            incidentList.replaceChildren();
+
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+            empty.textContent =
+                'Could not load reports. Check that you are logged in and the application is running, then refresh.';
+            incidentList.appendChild(empty);
+        } finally {
+            document.getElementById('refreshButton').disabled = false;
+        }
+    }
+
+    function requestUserLocation() {
+        if (!navigator.geolocation) {
+            statusBox.textContent =
+                'This browser does not support location access. Showing the Vellore map center.';
+            return;
+        }
+
+        statusBox.textContent = 'Requesting your current location...';
+
+        navigator.geolocation.getCurrentPosition(
+            position => {
+                userLocation = {
+                    lat: position.coords.latitude,
+                    lon: position.coords.longitude
+                };
+
+                usingGPS = true;
+                updateLocationDisplay();
+                updateMapCenter();
+
+                // Recalculate distances from the new coordinates.
+                allIncidents = allIncidents.map(incident => ({
+                    ...incident,
+                    distanceKm: getDistanceKm(
+                        userLocation.lat,
+                        userLocation.lon,
+                        incident.latitude,
+                        incident.longitude
+                    )
+                }));
+
+                renderIncidents();
+
+                statusBox.textContent =
+                    'Your location is set. Nearby reports are filtered by the selected radius.';
+            },
+            error => {
+                const messages = {
+                    1: 'Location permission was denied. You can enable it in your browser settings.',
+                    2: 'Your location is currently unavailable.',
+                    3: 'Location request timed out. Please try again.'
+                };
+
+                statusBox.textContent =
+                    (messages[error.code] || 'Unable to get your location.') +
+                    ' Showing the default Vellore map center instead.';
+
+                updateLocationDisplay();
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 12000,
+                maximumAge: 60000
+            }
+        );
+    }
+
+    document.getElementById('radius').addEventListener('change', () => {
+        renderIncidents();
+        updateMapCenter();
+    });
+
+    document.getElementById('locationButton')
+        .addEventListener('click', requestUserLocation);
+
+    document.getElementById('refreshButton')
+        .addEventListener('click', loadIncidents);
+
+    updateLocationDisplay();
+    loadIncidents();
+    requestUserLocation();
+</script>
+
+</body>
+</html>

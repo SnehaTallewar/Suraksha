@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Start Journey - Suraksa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #6C63FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .journey-page {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 650px;
+            display: flex;
+            background: #F8F2F3;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(42, 34, 65, 0.25);
+        }
+
+        /* =========================
+           LEFT PANEL
+        ========================= */
+
+        .journey-sidebar {
+            width: 38%;
+            background: #E7DDE2;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #6C63FF;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #37323A;
+        }
+
+        .sidebar-content {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .route-graphic {
+            width: 100%;
+            height: 180px;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .route-line {
+            position: absolute;
+            left: 28px;
+            top: 25px;
+            bottom: 25px;
+            width: 2px;
+            background: #B8AFB6;
+        }
+
+        .route-point {
+            position: absolute;
+            left: 18px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #6C63FF;
+            border: 5px solid #E7DDE2;
+            box-shadow: 0 0 0 2px #6C63FF;
+        }
+
+        .route-point.start {
+            top: 15px;
+        }
+
+        .route-point.end {
+            bottom: 15px;
+        }
+
+        .route-label {
+            position: absolute;
+            left: 65px;
+            font-size: 13px;
+            color: #777078;
+        }
+
+        .route-label.start-label {
+            top: 17px;
+        }
+
+        .route-label.end-label {
+            bottom: 17px;
+        }
+
+        .journey-sidebar h1 {
+            font-size: 34px;
+            line-height: 1.15;
+            color: #302B33;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .journey-sidebar p {
+            color: #777078;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .sidebar-footer {
+            font-size: 12px;
+            color: #8C858B;
+        }
+
+        /* =========================
+           FORM PANEL
+        ========================= */
+
+        .journey-form {
+            width: 62%;
+            padding: 65px 75px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 38px;
+        }
+
+        .form-heading .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #6C63FF;
+            margin-bottom: 10px;
+        }
+
+        .form-heading h2 {
+            font-size: 30px;
+            color: #302B33;
+            letter-spacing: -0.7px;
+            margin-bottom: 8px;
+        }
+
+        .form-heading p {
+            font-size: 14px;
+            color: #8A8389;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #49434A;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px;
+            border: 1px solid #DDD5DA;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #38323A;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:hover {
+            border-color: #C6BEC4;
+        }
+
+        .form-group input:focus {
+            border-color: #6C63FF;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.10);
+        }
+
+        .form-group input::placeholder {
+            color: #B0A9AE;
+        }
+
+        /* datetime-local browser controls */
+
+        .form-group input[type="datetime-local"] {
+            color: #4A444B;
+        }
+
+        .start-button {
+            width: 100%;
+            height: 52px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 10px;
+            background: #6C63FF;
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .start-button:hover {
+            background: #5B52E8;
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .start-button:active {
+            transform: translateY(0);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #7B747B;
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #6C63FF;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .journey-page {
+                flex-direction: column;
+            }
+
+            .journey-sidebar,
+            .journey-form {
+                width: 100%;
+            }
+
+            .journey-sidebar {
+                padding: 35px;
+                min-height: 300px;
+            }
+
+            .route-graphic {
+                height: 120px;
+                margin-bottom: 20px;
+            }
+
+            .journey-sidebar h1 {
+                font-size: 28px;
+            }
+
+            .journey-form {
+                padding: 40px 35px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .journey-sidebar {
+                padding: 28px;
+            }
+
+            .journey-form {
+                padding: 35px 25px;
+            }
+
+            .form-heading h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="journey-page">
+
+        <!-- LEFT SIDE -->
+
+        <section class="journey-sidebar">
+
+            <div class="logo">
+                Suraksa<span>.</span>
+            </div>
+
+            <div class="sidebar-content">
+
+                <div class="route-graphic">
+
+                    <div class="route-line"></div>
+
+                    <div class="route-point start"></div>
+                    <div class="route-point end"></div>
+
+                    <span class="route-label start-label">
+                        Starting point
+                    </span>
+
+                    <span class="route-label end-label">
+                        Destination
+                    </span>
+
+                </div>
+
+                <h1>
+                    Plan your journey.
+                </h1>
+
+                <p>
+                    Add your route and expected arrival time.
+                    Your journey can then be monitored as part
+                    of your safety plan.
+                </p>
+
+            </div>
+
+            <div class="sidebar-footer">
+                Your safety, connected.
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE -->
+
+        <section class="journey-form">
+
+            <div class="form-heading">
+
+                <div class="eyebrow">
+                    Journey planning
+                </div>
+
+                <h2>Start a Journey</h2>
+
+                <p>
+                    Enter the details of your upcoming journey.
+                </p>
+
+            </div>
+
+			<form action="/add-journey" method="post">
+
+			    <div class="form-group">
+			        <label for="startLocation">Start Location</label>
+			        <input
+			            type="text"
+			            id="startLocation"
+			            name="startLocation"
+			            placeholder="Enter your starting location"
+			            required>
+			    </div>
+
+			    <div class="form-group">
+			        <label for="endLocation">Destination</label>
+			        <input
+			            type="text"
+			            id="endLocation"
+			            name="endLocation"
+			            placeholder="Enter your destination"
+			            required>
+			    </div>
+
+			    <div class="form-group">
+			        <label for="expectedEndTime">Expected Arrival Time</label>
+			        <input
+			            type="time"
+			            id="expectedEndTime"
+			            name="expectedEndTime"
+			            required>
+			    </div>
+
+			    <button type="submit" class="start-button">
+			        START JOURNEY
+			    </button>
+
+			</form>
+
+
+
+            <a href="/dashboard" class="back-link">
+                Back to Dashboard
+            </a>
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Incident | Suraksha</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f7f5ff;
+            color: #302b45;
+        }
+
+        nav {
+            padding: 18px 7%;
+            background: white;
+            border-bottom: 1px solid #ece8fa;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        nav a {
+            color: #6655c9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 750;
+            color: #6956ce;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 38px auto;
+            padding: 0 18px;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h1 {
+            margin-bottom: 8px;
+            font-size: 30px;
+        }
+
+        .intro p {
+            color: #777188;
+            line-height: 1.6;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #ece8fa;
+            box-shadow: 0 8px 30px #51428b0a;
+        }
+
+        .field {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            font-weight: 650;
+            margin-bottom: 9px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #ddd8ed;
+            border-radius: 9px;
+            background: white;
+            color: #302b45;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 115px;
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #d7cffd;
+            border-color: #7966df;
+        }
+
+        .help {
+            color: #827b93;
+            font-size: 13px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .location-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        button {
+            cursor: pointer;
+            font: inherit;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 16px;
+            font-weight: 650;
+        }
+
+        .secondary {
+            background: #eeeaff;
+            color: #5c4db7;
+        }
+
+        .primary {
+            background: #6c5bd4;
+            color: white;
+        }
+
+        #map {
+            height: 350px;
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #e2ddef;
+            z-index: 1;
+        }
+
+        .coordinates {
+            margin-top: 10px;
+            background: #f7f5ff;
+            border-radius: 9px;
+            padding: 12px;
+            color: #5b5272;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .notice {
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .success {
+            background: #eaf8ef;
+            color: #21683c;
+        }
+
+        .error {
+            background: #fff0ef;
+            color: #a33d37;
+        }
+
+        .review-note {
+            background: #fff8e8;
+            color: #76591b;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .form-card {
+                padding: 20px 16px;
+            }
+
+            .intro h1 {
+                font-size: 25px;
+            }
+
+            #map {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">🛡 Suraksha</div>
+    <a th:href="@{/dashboard}">← Back to Dashboard</a>
+</nav>
+
+<main>
+    <div class="intro">
+        <h1>Report an Incident</h1>
+        <p>
+            Help your community stay informed. Share what happened
+            and where it happened.
+        </p>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="notice success"
+         th:text="${successMessage}"
+         role="status"></div>
+
+    <div th:if="${errorMessage}"
+         class="notice error"
+         th:text="${errorMessage}"
+         role="alert"></div>
+
+    <form class="form-card"
+          th:action="@{/report-incident}"
+          method="post"
+          id="incidentForm">
+
+        <div class="review-note">
+            Reports are submitted for review before appearing on the
+            public safety map. Please avoid including names, phone
+            numbers, or other identifying details about people.
+        </div>
+
+        <div class="field">
+            <label for="incidentType">Type of incident *</label>
+            <select id="incidentType" name="incidentType" required>
+                <option value="">Choose an incident type</option>
+                <option th:each="type : ${incidentTypes}"
+                        th:value="${type}"
+                        th:text="${type}"></option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="description">What happened?</label>
+            <textarea id="description"
+                      name="description"
+                      maxlength="2000"
+                      placeholder="Describe the incident. Avoid personal identifying details."></textarea>
+            <div class="help">Maximum 2,000 characters. Do not include private information.</div>
+        </div>
+
+        <div class="field">
+            <label for="incidentTime">When did it happen?</label>
+            <input type="datetime-local"
+                   id="incidentTime"
+                   name="incidentTime">
+            <div class="help">Leave blank if you are unsure of the exact time.</div>
+        </div>
+
+        <div class="field">
+            <label>Where did it happen? *</label>
+            <div class="location-actions">
+                <button type="button"
+                        class="secondary"
+                        id="gpsButton">
+                    ◎ Use my current location
+                </button>
+                <button type="button"
+                        class="secondary"
+                        id="clearButton">
+                    Clear selection
+                </button>
+            </div>
+
+            <p class="help">
+                Allow location access to use GPS, or click anywhere on
+                the map to mark the incident location. You can select
+                a different place from your current location.
+            </p>
+
+            <div id="map" aria-label="Choose the incident location on the map"></div>
+
+            <div class="coordinates"
+                 id="locationStatus"
+                 role="status"
+                 aria-live="polite">
+                No location selected yet.
+            </div>
+
+            <input type="hidden"
+                   id="incidentLat"
+                   name="incidentLat"
+                   required>
+
+            <input type="hidden"
+                   id="incidentLong"
+                   name="incidentLong"
+                   required>
+        </div>
+
+        <button type="submit" class="primary submit-button">
+            Submit Incident Report
+        </button>
+    </form>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const map = L.map('map').setView([12.9165, 79.1325], 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker = null;
+
+    const latInput = document.getElementById('incidentLat');
+    const lonInput = document.getElementById('incidentLong');
+    const status = document.getElementById('locationStatus');
+
+    function setLocation(lat, lon, zoom) {
+        latInput.value = lat;
+        lonInput.value = lon;
+
+        if (marker) {
+            marker.setLatLng([lat, lon]);
+        } else {
+            marker = L.marker([lat, lon]).addTo(map);
+        }
+
+        if (zoom) {
+            map.setView([lat, lon], zoom);
+        }
+
+        status.textContent =
+            'Selected coordinates: ' +
+            Number(lat).toFixed(6) + ', ' +
+            Number(lon).toFixed(6);
+    }
+
+    map.on('click', function (event) {
+        setLocation(event.latlng.lat, event.latlng.lng);
+    });
+
+    document.getElementById('gpsButton').addEventListener('click', function () {
+        if (!navigator.geolocation) {
+            status.textContent = 'GPS is not supported by this browser. Please select a point on the map.';
+            return;
+        }
+
+        status.textContent = 'Getting your current location...';
+
+        navigator.geolocation.getCurrentPosition(
+            function (position) {
+                setLocation(
+                    position.coords.latitude,
+                    position.coords.longitude,
+                    16
+                );
+            },
+            function (error) {
+                const messages = {
+                    1: 'Location permission was denied. You can still select a location on the map.',
+                    2: 'Your location could not be determined. Please select a point on the map.',
+                    3: 'Location request timed out. Please try again or select a point on the map.'
+                };
+
+                status.textContent =
+                    messages[error.code] ||
+                    'Unable to get your location. Please select a point on the map.';
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 60000
+            }
+        );
+    });
+
+    document.getElementById('clearButton').addEventListener('click', function () {
+        latInput.value = '';
+        lonInput.value = '';
+
+        if (marker) {
+            map.removeLayer(marker);
+            marker = null;
+        }
+
+        status.textContent = 'No location selected yet.';
+    });
+
+    document.getElementById('incidentForm').addEventListener('submit', function (event) {
+        if (latInput.value === '' || lonInput.value === '') {
+            event.preventDefault();
+            status.textContent = 'Please use GPS or click the map to select the incident location.';
+            status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    });
+</script>
+
+</body>
+</html>

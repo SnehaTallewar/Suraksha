@@ -1,0 +1,2657 @@
+/* =========================================================
+   SURAKSHA - SHARED STYLES
+   ========================================================= */
+
+
+/* =========================================================
+   GLOBAL / EXISTING PAGE STYLES
+   These remain available for dashboard and other pages.
+   ========================================================= */
+
+body {
+    background-color: #35063e;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 40px;
+    width: 320px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    border: none;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: white;
+    color: #35063e;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.error {
+    color: #ff8080;
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   LOGIN PAGE
+   ========================================================= */
+
+body.login-body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: #6C63FF;
+    color: #222222;
+
+    display: block;
+}
+
+
+/* Page background */
+
+.login-body .login-page {
+    width: 100%;
+    min-height: 100vh;
+
+    box-sizing: border-box;
+
+    padding: 45px;
+
+    background: #6C63FF;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Main white card */
+
+.login-body .login-card {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 590px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 28px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 60px rgba(45, 39, 130, 0.28);
+}
+
+
+/* =========================================================
+   LOGIN - LEFT
+   ========================================================= */
+
+.login-body .login-left {
+    width: 47%;
+    min-height: 590px;
+
+    box-sizing: border-box;
+
+    padding: 45px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* Login illustration */
+
+.login-body .login-illustration {
+    width: 320px;
+    max-width: 100%;
+
+    margin-bottom: 30px;
+}
+
+.login-body .login-illustration img {
+    width: 100%;
+    height: auto;
+
+    display: block;
+}
+
+
+/* Left text */
+
+.login-body .login-left h3 {
+    margin: 0 0 6px;
+
+    color: #b9b9c2;
+
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.login-body .login-left p {
+    margin: 0;
+
+    color: #b9b9c2;
+
+    font-size: 15px;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   LOGIN - RIGHT
+   ========================================================= */
+
+.login-body .login-right {
+    width: 53%;
+
+    box-sizing: border-box;
+
+    padding: 65px 70px 60px 35px;
+}
+
+
+/* Header */
+
+.login-body .login-header {
+    margin-bottom: 40px;
+}
+
+.login-body .login-header h2 {
+    margin: 0;
+
+    color: #24232d;
+
+    font-size: 23px;
+    font-weight: 400;
+
+    letter-spacing: 4px;
+
+    text-align: left;
+}
+
+.login-body .login-title-line {
+    width: 48px;
+    height: 5px;
+
+    margin-top: 11px;
+
+    border-radius: 10px;
+
+    background: #6C63FF;
+}
+
+
+/* =========================================================
+   LOGIN - FIELDS
+   ========================================================= */
+
+.login-body .login-field {
+    margin-bottom: 25px;
+}
+
+.login-body .login-field label {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #292833;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    opacity: 1;
+}
+
+.login-body .login-field input {
+    width: 100%;
+    height: 52px;
+
+    box-sizing: border-box;
+
+    padding: 0 17px;
+
+    border: none;
+    outline: none;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    color: #333333;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    box-shadow:
+        0 8px 25px rgba(40, 38, 65, 0.10);
+
+    transition: 0.2s ease;
+}
+
+.login-body .login-field input::placeholder {
+    color: #b7b7bd;
+}
+
+.login-body .login-field input:focus {
+    box-shadow:
+        0 8px 25px rgba(108, 99, 255, 0.25);
+}
+
+
+/* =========================================================
+   LOGIN - BUTTON
+   ========================================================= */
+
+.login-body .login-button {
+    width: 100%;
+    height: 50px;
+
+    margin-top: 8px;
+    padding: 0;
+
+    border: none;
+    border-radius: 28px;
+
+    background: #6C63FF;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        0 8px 20px rgba(108, 99, 255, 0.28);
+
+    transition: 0.2s ease;
+}
+
+.login-body .login-button:hover {
+    background: #5B54E8;
+
+    opacity: 1;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(108, 99, 255, 0.35);
+}
+
+.login-body .login-arrow {
+    position: absolute;
+
+    right: 20px;
+
+    font-size: 17px;
+    font-weight: 300;
+}
+
+
+/* =========================================================
+   LOGIN - SIGN UP
+   ========================================================= */
+
+.login-body .login-signup {
+    margin-top: 27px;
+
+    color: #33333a;
+
+    font-size: 11px;
+}
+
+.login-body .login-signup a {
+    margin-left: 5px;
+
+    color: #35a5bd;
+
+    text-decoration: underline;
+}
+
+.login-body .login-signup a:hover {
+    color: #287f91;
+}
+
+
+/* Login error */
+
+.login-body .login-error {
+    margin-bottom: 12px;
+
+    color: #e55353;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   REGISTRATION PAGE
+   ========================================================= */
+
+body.register-body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: #6C63FF;
+    color: #222222;
+
+    display: block;
+}
+
+
+/* Page */
+
+.register-body .register-page {
+    width: 100%;
+    min-height: 100vh;
+
+    box-sizing: border-box;
+
+    padding: 45px;
+
+    background: #6C63FF;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Main white card */
+
+.register-body .register-card {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 590px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 28px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 60px rgba(45, 39, 130, 0.28);
+}
+
+
+/* =========================================================
+   REGISTER - LEFT
+   ========================================================= */
+
+.register-body .register-left {
+    width: 47%;
+    min-height: 590px;
+
+    box-sizing: border-box;
+
+    padding: 45px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* Registration illustration */
+
+.register-body .register-illustration {
+    width: 320px;
+    max-width: 100%;
+
+    margin-bottom: 30px;
+}
+
+.register-body .register-illustration img {
+    width: 100%;
+    height: auto;
+
+    display: block;
+}
+
+
+/* Left text */
+
+.register-body .register-left h3 {
+    margin: 0 0 6px;
+
+    color: #b9b9c2;
+
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.register-body .register-left p {
+    margin: 0;
+
+    color: #b9b9c2;
+
+    font-size: 15px;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   REGISTER - RIGHT
+   ========================================================= */
+
+.register-body .register-right {
+    width: 53%;
+
+    box-sizing: border-box;
+
+    padding: 55px 65px 50px 35px;
+}
+
+
+/* Header */
+
+.register-body .register-header {
+    margin-bottom: 32px;
+}
+
+.register-body .register-header h2 {
+    margin: 0;
+
+    color: #24232d;
+
+    font-size: 23px;
+    font-weight: 400;
+
+    letter-spacing: 4px;
+
+    text-align: left;
+}
+
+.register-body .register-title-line {
+    width: 48px;
+    height: 5px;
+
+    margin-top: 11px;
+
+    border-radius: 10px;
+
+    background: #6C63FF;
+}
+
+
+/* =========================================================
+   REGISTER - FIELDS
+   ========================================================= */
+
+.register-body .register-field {
+    margin-bottom: 20px;
+}
+
+.register-body .register-field label {
+    display: block;
+
+    margin: 0 0 7px;
+
+    color: #292833;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    opacity: 1;
+}
+
+.register-body .register-field input {
+    width: 100%;
+    height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 0 16px;
+
+    border: none;
+    outline: none;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    color: #333333;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    box-shadow:
+        0 8px 22px rgba(40, 38, 65, 0.10);
+
+    transition: 0.2s ease;
+}
+
+.register-body .register-field input::placeholder {
+    color: #b7b7bd;
+}
+
+.register-body .register-field input:focus {
+    box-shadow:
+        0 8px 22px rgba(108, 99, 255, 0.25);
+}
+
+
+/* =========================================================
+   REGISTER - BUTTON
+   ========================================================= */
+
+.register-body .register-button {
+    width: 100%;
+    height: 48px;
+
+    margin-top: 5px;
+    padding: 0;
+
+    border: none;
+    border-radius: 28px;
+
+    background: #6C63FF;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        0 8px 20px rgba(108, 99, 255, 0.28);
+
+    transition: 0.2s ease;
+}
+
+.register-body .register-button:hover {
+    background: #5B54E8;
+
+    opacity: 1;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(108, 99, 255, 0.35);
+}
+
+.register-body .register-arrow {
+    position: absolute;
+
+    right: 20px;
+
+    font-size: 17px;
+    font-weight: 300;
+}
+
+
+/* =========================================================
+   REGISTER - SIGN IN
+   ========================================================= */
+
+.register-body .register-signin {
+    margin-top: 23px;
+
+    color: #33333a;
+
+    font-size: 11px;
+}
+
+.register-body .register-signin a {
+    margin-left: 5px;
+
+    color: #35a5bd;
+
+    text-decoration: underline;
+}
+
+.register-body .register-signin a:hover {
+    color: #287f91;
+}
+
+
+/* Registration error */
+
+.register-body .register-error {
+    margin-bottom: 12px;
+
+    color: #e55353;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   MOBILE - LOGIN
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    body.login-body {
+        background: #6C63FF;
+    }
+
+    .login-body .login-page {
+        min-height: 100vh;
+
+        padding: 25px 15px;
+    }
+
+    .login-body .login-card {
+        max-width: 520px;
+        min-height: auto;
+
+        flex-direction: column;
+
+        border-radius: 22px;
+    }
+
+    .login-body .login-left {
+        width: 100%;
+        min-height: auto;
+
+        padding: 40px 30px 20px;
+    }
+
+    .login-body .login-illustration {
+        width: 220px;
+
+        margin-bottom: 20px;
+    }
+
+    .login-body .login-right {
+        width: 100%;
+
+        padding: 25px 35px 40px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE - REGISTER
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    body.register-body {
+        background: #6C63FF;
+    }
+
+    .register-body .register-page {
+        min-height: 100vh;
+
+        padding: 25px 15px;
+    }
+
+    .register-body .register-card {
+        max-width: 520px;
+        min-height: auto;
+
+        flex-direction: column;
+
+        border-radius: 22px;
+    }
+
+    .register-body .register-left {
+        width: 100%;
+        min-height: auto;
+
+        padding: 40px 30px 20px;
+    }
+
+    .register-body .register-illustration {
+        width: 220px;
+
+        margin-bottom: 20px;
+    }
+
+    .register-body .register-right {
+        width: 100%;
+
+        padding: 25px 35px 40px;
+    }
+}
+/* =========================================================
+   REGISTRATION PAGE
+   ========================================================= */
+
+body.register-body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: #6C63FF;
+    color: #222222;
+
+    display: block;
+
+    font-family: 'Segoe UI', sans-serif;
+}
+
+
+/* =========================
+   PAGE
+   ========================= */
+
+.register-body .register-page {
+    width: 100%;
+    min-height: 100vh;
+
+    box-sizing: border-box;
+
+    padding: 45px;
+
+    background: #6C63FF;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================
+   WHITE CARD
+   ========================= */
+
+.register-body .register-card {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 590px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 28px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 60px rgba(45, 39, 130, 0.28);
+}
+
+
+/* =========================
+   LEFT SIDE
+   ========================= */
+
+.register-body .register-left {
+    width: 45%;
+    min-height: 590px;
+
+    box-sizing: border-box;
+
+    padding: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.register-body .register-illustration {
+    width: 330px;
+    max-width: 100%;
+}
+
+.register-body .register-illustration img {
+    width: 100%;
+    height: auto;
+
+    display: block;
+}
+
+
+/* =========================
+   RIGHT SIDE
+   ========================= */
+
+.register-body .register-right {
+    width: 55%;
+
+    box-sizing: border-box;
+
+    padding: 55px 65px 50px 25px;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.register-body .register-header {
+    margin-bottom: 30px;
+}
+
+.register-body .register-header h2 {
+    margin: 0;
+
+    color: #24232d;
+
+    font-size: 23px;
+    font-weight: 400;
+
+    letter-spacing: 4px;
+
+    text-align: left;
+}
+
+.register-body .register-title-line {
+    width: 48px;
+    height: 5px;
+
+    margin-top: 11px;
+
+    border-radius: 10px;
+
+    background: #6C63FF;
+}
+
+
+/* =========================
+   TWO COLUMN FORM
+   ========================= */
+
+.register-body .register-fields {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: 25px;
+    row-gap: 20px;
+}
+
+
+/* =========================
+   INDIVIDUAL FIELD
+   ========================= */
+
+.register-body .register-field {
+    margin: 0;
+}
+
+.register-body .register-field label {
+    display: block;
+
+    margin: 0 0 7px;
+
+    color: #292833;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    opacity: 1;
+}
+
+.register-body .register-field input {
+    width: 100%;
+    height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 0 15px;
+
+    border: none;
+    outline: none;
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    color: #333333;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    box-shadow:
+        0 8px 22px rgba(40, 38, 65, 0.10);
+
+    transition: 0.2s ease;
+}
+
+.register-body .register-field input::placeholder {
+    color: #b7b7bd;
+}
+
+.register-body .register-field input:focus {
+    box-shadow:
+        0 8px 22px rgba(108, 99, 255, 0.25);
+}
+
+
+/* =========================
+   BUTTON
+   ========================= */
+
+.register-body .register-button {
+    width: 100%;
+    height: 48px;
+
+    margin-top: 28px;
+    padding: 0;
+
+    border: none;
+    border-radius: 28px;
+
+    background: #6C63FF;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        0 8px 20px rgba(108, 99, 255, 0.28);
+
+    transition: 0.2s ease;
+}
+
+.register-body .register-button:hover {
+    background: #5B54E8;
+
+    opacity: 1;
+
+    transform: translateY(-2px);
+}
+
+.register-body .register-arrow {
+    position: absolute;
+
+    right: 20px;
+
+    font-size: 17px;
+    font-weight: 300;
+}
+
+
+/* =========================
+   SIGN IN
+   ========================= */
+
+.register-body .register-signin {
+    margin-top: 23px;
+
+    color: #33333a;
+
+    font-size: 11px;
+}
+
+.register-body .register-signin a {
+    margin-left: 5px;
+
+    color: #35a5bd;
+
+    text-decoration: underline;
+}
+
+.register-body .register-signin a:hover {
+    color: #287f91;
+}
+
+
+/* =========================
+   ERROR
+   ========================= */
+
+.register-body .register-error {
+    margin-top: 12px;
+
+    color: #e55353;
+
+    font-size: 11px;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 800px) {
+
+    body.register-body {
+        background: #6C63FF;
+    }
+
+    .register-body .register-page {
+        padding: 25px 15px;
+    }
+
+    .register-body .register-card {
+        max-width: 520px;
+        min-height: auto;
+
+        flex-direction: column;
+
+        border-radius: 22px;
+    }
+
+    .register-body .register-left {
+        width: 100%;
+        min-height: auto;
+
+        padding: 35px 30px 10px;
+    }
+
+    .register-body .register-illustration {
+        width: 210px;
+    }
+
+    .register-body .register-right {
+        width: 100%;
+
+        padding: 25px 35px 40px;
+    }
+
+    .register-body .register-fields {
+        grid-template-columns: 1fr;
+
+        row-gap: 20px;
+    }
+}
+/* =========================================================
+   SURAKSHA DASHBOARD
+   Soft lavender + warm white theme
+   ========================================================= */
+
+
+/* =========================
+   PAGE
+   ========================= */
+
+body.dashboard-body {
+    margin: 0;
+
+    min-height: 100vh;
+
+    background: #B9A3B4;
+
+    color: #3E3542;
+
+    font-family: 'Segoe UI', sans-serif;
+}
+
+
+/* =========================
+   MAIN PAGE
+   ========================= */
+
+.dashboard-body .dashboard-page {
+
+    min-height: 100vh;
+
+    padding: 32px;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* =========================
+   MAIN CARD
+   ========================= */
+
+.dashboard-body .dashboard-card {
+
+    width: 100%;
+
+    max-width: 1250px;
+
+    min-height: 720px;
+
+    background: #F7F0F1;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    box-shadow:
+        0 20px 55px rgba(72, 53, 70, 0.20);
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.dashboard-body .dashboard-sidebar {
+
+    width: 205px;
+
+    flex-shrink: 0;
+
+    background: #E7DADB;
+
+    padding: 30px 18px;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* Logo */
+
+.dashboard-body .dashboard-logo {
+
+    padding: 0 8px;
+
+    margin-bottom: 35px;
+
+    color: #514252;
+
+    font-size: 20px;
+
+    font-weight: 600;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* User */
+
+.dashboard-body .dashboard-user {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0 8px;
+
+    margin-bottom: 35px;
+}
+
+
+.dashboard-body .user-avatar {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: #6C63FF;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.dashboard-body .user-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+.dashboard-body .user-info span {
+
+    color: #8D7C88;
+
+    font-size: 9px;
+}
+
+
+.dashboard-body .user-info strong {
+
+    color: #514252;
+
+    font-size: 11px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================
+   NAVIGATION
+   ========================= */
+
+.dashboard-body .dashboard-nav {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+
+.dashboard-body .dashboard-nav-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 11px 10px;
+
+    border-radius: 8px;
+
+    color: #625461;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    transition: 0.2s ease;
+}
+
+
+.dashboard-body .dashboard-nav-item:hover {
+
+    background: #DCCBD0;
+}
+
+
+.dashboard-body .dashboard-nav-item.active {
+
+    background: #F7F0F1;
+
+    color: #514252;
+
+    font-weight: 600;
+}
+
+
+.dashboard-body .nav-icon {
+
+    width: 18px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    color: #6C63FF;
+}
+
+
+/* Logout */
+
+.dashboard-body .dashboard-logout {
+
+    margin-top: auto;
+
+    padding: 0 10px;
+}
+
+
+.dashboard-body .dashboard-logout a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #756471;
+
+    text-decoration: none;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.dashboard-body .dashboard-main {
+
+    flex: 1;
+
+    padding: 35px 40px;
+
+    box-sizing: border-box;
+
+    background: #F7F0F1;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   TOP BAR
+   ========================= */
+
+.dashboard-body .dashboard-topbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+}
+
+
+.dashboard-body .dashboard-topbar h1 {
+
+    margin: 0;
+
+    color: #504451;
+
+    font-size: 21px;
+
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+}
+
+
+.dashboard-body .dashboard-topbar h1 span {
+
+    color: #6C63FF;
+}
+
+
+.dashboard-body .dashboard-topbar p {
+
+    margin: 5px 0 0;
+
+    color: #A0929D;
+
+    font-size: 11px;
+}
+
+
+/* =========================
+   TOP ACTIONS
+   ========================= */
+
+.dashboard-body .dashboard-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.dashboard-body .dashboard-search {
+
+    width: 160px;
+
+    height: 30px;
+
+    box-sizing: border-box;
+
+    padding: 0 12px;
+
+    background: #EEE4E6;
+
+    border: 1px solid #D8C9CE;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #9A8994;
+
+    font-size: 10px;
+}
+
+
+.dashboard-body .dashboard-search input {
+
+    width: 100%;
+
+    height: auto;
+
+    padding: 0;
+
+    margin: 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    box-shadow: none;
+
+    color: #514252;
+
+    font-size: 10px;
+}
+
+
+.dashboard-body .dashboard-search input::placeholder {
+
+    color: #A89AA2;
+}
+
+
+.dashboard-body .icon-button {
+
+    width: 30px;
+
+    height: 30px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #E8DADD;
+
+    color: #6C63FF;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   DASHBOARD GRID
+   ========================================================= */
+
+.dashboard-body .dashboard-grid {
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr;
+
+    grid-template-rows: auto auto;
+
+    gap: 18px;
+}
+
+
+/* =========================
+   PANELS
+   ========================= */
+
+.dashboard-body .dashboard-panel {
+
+    background: #E9DCE0;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+}
+
+
+/* Panel heading */
+
+.dashboard-body .panel-heading {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+
+.dashboard-body .panel-heading h2 {
+
+    margin: 0;
+
+    color: #594B57;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-align: left;
+}
+
+
+.dashboard-body .panel-heading p {
+
+    margin: 5px 0 0;
+
+    color: #9A8A94;
+
+    font-size: 9px;
+}
+
+
+.dashboard-body .panel-icon {
+
+    width: 28px;
+
+    height: 28px;
+
+    border-radius: 9px;
+
+    background: #D8C8CF;
+
+    color: #6C63FF;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   LOCATION PANEL
+   ========================================================= */
+
+.dashboard-body .location-panel {
+
+    min-height: 230px;
+}
+
+
+.dashboard-body .location-status {
+
+    padding: 15px;
+
+    margin-bottom: 20px;
+
+    border-radius: 11px;
+
+    background: #F3EAEC;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: #756572;
+
+    font-size: 10px;
+}
+
+
+.dashboard-body .status-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #6C63FF;
+
+    box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.12);
+}
+
+
+/* Main button */
+
+.dashboard-body .dashboard-primary-button {
+
+    width: 100%;
+
+    height: 44px;
+
+    padding: 0 18px;
+
+    margin: 0;
+
+    border: none;
+
+    border-radius: 24px;
+
+    background: #6C63FF;
+
+    color: white;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    box-shadow:
+        0 8px 18px rgba(108, 99, 255, 0.22);
+
+    transition: 0.2s ease;
+}
+
+
+.dashboard-body .dashboard-primary-button:hover {
+
+    background: #5B54E8;
+
+    opacity: 1;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   SAFETY STATUS
+   ========================================================= */
+
+.dashboard-body .safety-panel {
+
+    min-height: 230px;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.dashboard-body .safety-circle {
+
+    flex: 1;
+
+    min-height: 125px;
+
+    border-radius: 13px;
+
+    background: #907B92;
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.dashboard-body .safety-circle strong {
+
+    font-size: 22px;
+
+    font-weight: 500;
+
+    letter-spacing: 1px;
+}
+
+
+.dashboard-body .safety-circle span {
+
+    margin-top: 5px;
+
+    font-size: 9px;
+
+    opacity: 0.8;
+}
+
+
+/* =========================================================
+   CONTACTS
+   ========================================================= */
+
+.dashboard-body .contacts-panel {
+
+    min-height: 210px;
+}
+
+
+.dashboard-body .contact-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+
+.dashboard-body .contact-item {
+
+    min-height: 55px;
+
+    padding: 8px 10px;
+
+    box-sizing: border-box;
+
+    border-radius: 10px;
+
+    background: #F2E9EB;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.dashboard-body .contact-avatar {
+
+    width: 32px;
+
+    height: 32px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #D4C4CC;
+
+    color: #6C63FF;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+.dashboard-body .contact-item div:nth-child(2) {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.dashboard-body .contact-item strong {
+
+    color: #6C63FF;
+
+    font-size: 9px;
+}
+
+
+.dashboard-body .contact-item span {
+
+    margin-top: 3px;
+
+    color: #A2939D;
+
+    font-size: 8px;
+}
+
+
+.dashboard-body .contact-item button {
+
+    width: 25px;
+
+    height: 25px;
+
+    padding: 0;
+
+    margin: 0;
+
+    border-radius: 50%;
+
+    background: #6C63FF;
+
+    color: white;
+
+    font-size: 13px;
+
+    border: none;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+.dashboard-body .contact-call-button {
+
+    width: 30px;
+
+    height: 30px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #B9A3B4;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.dashboard-body .contact-call-button:hover {
+
+    background: #A78E9F;
+}
+
+
+/* =========================================================
+   QUICK ACTIONS
+   ========================================================= */
+
+.dashboard-body .quick-panel {
+
+    min-height: 210px;
+}
+
+
+.dashboard-body .quick-actions {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+}
+
+
+.dashboard-body .quick-action {
+
+    height: 105px;
+
+    padding: 10px;
+
+    margin: 0;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #F2E9EB;
+
+    color: #625461;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.dashboard-body .quick-action:hover {
+
+    background: #DDD0D5;
+
+    transform: translateY(-2px);
+
+    opacity: 1;
+}
+
+
+.dashboard-body .quick-action span {
+
+    width: 32px;
+
+    height: 32px;
+
+    border-radius: 50%;
+
+    background: #D9CBD1;
+
+    color: #6C63FF;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 14px;
+}
+
+
+.dashboard-body .quick-action strong {
+
+    font-size: 9px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .dashboard-body .dashboard-page {
+
+        padding: 15px;
+    }
+
+    .dashboard-body .dashboard-card {
+
+        min-height: auto;
+
+        flex-direction: column;
+    }
+
+    .dashboard-body .dashboard-sidebar {
+
+        width: 100%;
+
+        padding: 18px;
+
+        flex-direction: row;
+
+        align-items: center;
+    }
+
+    .dashboard-body .dashboard-logo {
+
+        margin: 0 20px 0 0;
+    }
+
+    .dashboard-body .dashboard-user {
+
+        margin: 0;
+    }
+
+    .dashboard-body .dashboard-nav,
+    .dashboard-body .dashboard-logout {
+
+        display: none;
+    }
+
+    .dashboard-body .dashboard-main {
+
+        padding: 25px;
+    }
+
+    .dashboard-body .dashboard-grid {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .dashboard-body .dashboard-topbar {
+
+        align-items: flex-start;
+    }
+
+    .dashboard-body .dashboard-actions {
+
+        display: none;
+    }
+
+    .dashboard-body .quick-actions {
+
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+/* =========================================================
+   TRUSTED CONTACT PAGE
+   ========================================================= */
+
+body.contact-body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    background: #6C63FF;
+
+    color: #333;
+
+    font-family: 'Segoe UI', sans-serif;
+
+    display: block;
+}
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.contact-body .contact-page {
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding: 45px;
+
+    box-sizing: border-box;
+
+    background: #6C63FF;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.contact-body .contact-card {
+
+    width: 100%;
+
+    max-width: 900px;
+
+    min-height: 570px;
+
+    background: #ffffff;
+
+    border-radius: 28px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    box-shadow:
+        0 25px 60px rgba(45, 39, 130, 0.28);
+}
+
+
+/* =========================================================
+   LEFT SIDE
+   ========================================================= */
+
+.contact-body .contact-left {
+
+    width: 43%;
+
+    min-height: 570px;
+
+    padding: 50px;
+
+    box-sizing: border-box;
+
+    background: #EDE7F0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* Heart / safety icon */
+
+.contact-body .contact-icon {
+
+    width: 105px;
+
+    height: 105px;
+
+    margin-bottom: 30px;
+
+    border-radius: 50%;
+
+    background: #6C63FF;
+
+    color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 43px;
+
+    box-shadow:
+        0 12px 28px rgba(108, 99, 255, 0.25);
+}
+
+
+/* Left heading */
+
+.contact-body .contact-left h1 {
+
+    margin: 0 0 15px;
+
+    color: #514653;
+
+    font-size: 26px;
+
+    font-weight: 500;
+
+    line-height: 1.3;
+}
+
+
+/* Left description */
+
+.contact-body .contact-left p {
+
+    max-width: 250px;
+
+    margin: 0;
+
+    color: #9A8D98;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* Decorative dots */
+
+.contact-body .contact-decoration {
+
+    display: flex;
+
+    gap: 7px;
+
+    margin-top: 28px;
+}
+
+
+.contact-body .contact-decoration span {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #C9C0D0;
+}
+
+
+.contact-body .contact-decoration span:nth-child(2) {
+
+    background: #6C63FF;
+
+}
+
+
+/* =========================================================
+   RIGHT SIDE
+   ========================================================= */
+
+.contact-body .contact-right {
+
+    width: 57%;
+
+    padding: 65px 70px;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.contact-body .contact-header {
+
+    margin-bottom: 32px;
+}
+
+
+.contact-body .contact-header h2 {
+
+    margin: 0;
+
+    color: #24232D;
+
+    font-size: 22px;
+
+    font-weight: 400;
+
+    letter-spacing: 3.5px;
+
+    text-align: left;
+}
+
+
+.contact-body .contact-title-line {
+
+    width: 48px;
+
+    height: 5px;
+
+    margin-top: 11px;
+
+    border-radius: 10px;
+
+    background: #6C63FF;
+}
+
+
+.contact-body .contact-header p {
+
+    margin: 14px 0 0;
+
+    color: #A39AA3;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   FORM FIELDS
+   ========================================================= */
+
+.contact-body .contact-field {
+
+    margin-bottom: 22px;
+}
+
+
+.contact-body .contact-field label {
+
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: #292833;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    opacity: 1;
+}
+
+
+.contact-body .contact-field input {
+
+    width: 100%;
+
+    height: 50px;
+
+    padding: 0 17px;
+
+    box-sizing: border-box;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    color: #333333;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    box-shadow:
+        0 8px 25px rgba(40, 38, 65, 0.10);
+
+    transition: 0.2s ease;
+}
+
+
+.contact-body .contact-field input::placeholder {
+
+    color: #B7B7BD;
+}
+
+
+.contact-body .contact-field input:focus {
+
+    box-shadow:
+        0 8px 25px rgba(108, 99, 255, 0.25);
+}
+
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.contact-body .contact-button {
+
+    width: 100%;
+
+    height: 50px;
+
+    margin-top: 5px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 28px;
+
+    background: #6C63FF;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow:
+        0 8px 20px rgba(108, 99, 255, 0.28);
+
+    transition: 0.2s ease;
+}
+
+
+.contact-body .contact-button:hover {
+
+    background: #5B54E8;
+
+    opacity: 1;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(108, 99, 255, 0.35);
+}
+
+
+.contact-body .contact-arrow {
+
+    position: absolute;
+
+    right: 20px;
+
+    font-size: 17px;
+
+    font-weight: 300;
+}
+
+
+/* =========================================================
+   BACK TO DASHBOARD
+   ========================================================= */
+
+.contact-body .contact-back {
+
+    margin-top: 23px;
+
+    font-size: 11px;
+}
+
+
+.contact-body .contact-back a {
+
+    color: #35A5BD;
+
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+
+.contact-body .contact-back a:hover {
+
+    color: #287F91;
+
+    text-decoration: underline;
+}
+.overdue-site-alert {
+    background: #fff0f0;
+    color: #a61b1b;
+    border: 1px solid #f2b8b5;
+    border-left: 5px solid #d93025;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+}
+
+.overdue-site-alert h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.overdue-site-alert p {
+    margin: 5px 0;
+}
+
+.safety-circle.overdue-state {
+    background: #fff0f0;
+    border: 2px solid #d93025;
+    color: #a61b1b;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 750px) {
+
+    body.contact-body {
+
+        background: #6C63FF;
+    }
+
+
+    .contact-body .contact-page {
+
+        padding: 20px 15px;
+    }
+
+
+    .contact-body .contact-card {
+
+        max-width: 520px;
+
+        min-height: auto;
+
+        flex-direction: column;
+
+        border-radius: 22px;
+    }
+
+
+    .contact-body .contact-left {
+
+        width: 100%;
+
+        min-height: 250px;
+
+        padding: 35px 25px;
+    }
+
+
+    .contact-body .contact-icon {
+
+        width: 75px;
+
+        height: 75px;
+
+        margin-bottom: 18px;
+
+        font-size: 30px;
+    }
+
+
+    .contact-body .contact-left h1 {
+
+        font-size: 22px;
+
+        margin-bottom: 8px;
+    }
+
+
+    .contact-body .contact-left p {
+
+        font-size: 11px;
+    }
+
+
+    .contact-body .contact-decoration {
+
+        margin-top: 17px;
+    }
+
+
+    .contact-body .contact-right {
+
+        width: 100%;
+
+        padding: 35px 30px 40px;
+    }
+	
+
+}

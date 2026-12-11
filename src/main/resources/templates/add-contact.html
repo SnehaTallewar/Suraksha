@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Trusted Contact - Suraksha</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body class="contact-body">
+
+    <div class="contact-page">
+
+        <div class="contact-card">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="contact-left">
+
+                <div class="contact-icon">
+                    ♡
+                </div>
+
+                <h1>Keep someone<br>close.</h1>
+
+                <p>
+                    Add someone you trust so they can
+                    be there when you need them.
+                </p>
+
+                <div class="contact-decoration">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="contact-right">
+
+                <div class="contact-header">
+
+                    <h2>TRUSTED CONTACT</h2>
+
+                    <div class="contact-title-line"></div>
+
+                    <p>
+                        Add a person you can rely on
+                        in an emergency.
+                    </p>
+
+                </div>
+
+
+                <form th:action="@{/add-contact}" method="post">
+
+
+                    <!-- NAME -->
+
+                    <div class="contact-field">
+
+                        <label for="contactName">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contactName"
+                            name="contactName"
+                            placeholder="Type here."
+                            required>
+
+                    </div>
+
+
+                    <!-- RELATIONSHIP -->
+
+                    <div class="contact-field">
+
+                        <label for="userRelationship">
+                            Relationship
+                        </label>
+
+                        <input
+                            type="text"
+                            id="userRelationship"
+                            name="userRelationship"
+                            placeholder="e.g. Mother, Friend, Sibling"
+                            required>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="contact-field">
+
+                        <label for="contactPhone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contactPhone"
+                            name="contactPhone"
+                            placeholder="Type here."
+                            required>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="contact-button">
+
+                        <span>ADD CONTACT</span>
+
+                        <span class="contact-arrow">→</span>
+
+                    </button>
+
+                </form>
+
+
+                <div class="contact-back">
+
+                    <a th:href="@{/dashboard}">
+                        ← Back to Dashboard
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

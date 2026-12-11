@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Suraksha</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body class="login-body">
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <!-- LEFT SIDE -->
+        <div class="login-left">
+
+            <div class="login-illustration">
+                <img th:src="@{/img/login.png}" alt="Login illustration">
+            </div>
+
+            <h3>Welcome Back!</h3>
+            <p>Stay safe with us.</p>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="login-right">
+
+            <div class="login-header">
+                <h2>LOGIN</h2>
+                <div class="login-title-line"></div>
+            </div>
+
+
+            <form th:action="@{/login}" method="post">
+
+                <div class="login-field">
+
+                    <label for="identifier">
+                        Email or Phone
+                    </label>
+
+                    <input
+                        type="text"
+                        id="identifier"
+                        name="identifier"
+                        placeholder="Type here."
+                        required>
+
+                </div>
+
+
+                <div class="login-field">
+
+                    <label for="login-password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Type here."
+                        required>
+
+                </div>
+
+
+                <div th:if="${error}" class="login-error">
+                    <span th:text="${error}"></span>
+                </div>
+
+
+                <button type="submit" class="login-button">
+
+                    <span>LOGIN</span>
+
+                    <span class="login-arrow">→</span>
+
+                </button>
+
+            </form>
+
+
+            <div class="login-signup">
+                Don't have an account?
+                <a th:href="@{/register}">Sign Up</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

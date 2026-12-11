@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Suraksha</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+
+<body class="dashboard-body">
+	<div th:replace="~{fragments/overdue-alert :: overdueAlert}"></div>
+<div class="dashboard-page">
+
+    <div class="dashboard-card">
+
+
+        <!-- =========================================
+             SIDEBAR
+             ========================================= -->
+
+        <aside class="dashboard-sidebar">
+
+            <div class="dashboard-logo">
+                Suraksha
+            </div>
+
+
+            <div class="dashboard-user">
+
+                <div class="user-avatar">
+                    S
+                </div>
+
+                <div class="user-info">
+                    <span>Welcome</span>
+                    <strong th:text="${userName}">User</strong>
+                </div>
+
+            </div>
+
+
+            <nav class="dashboard-nav">
+
+                <a href="#" class="dashboard-nav-item active">
+                    <span class="nav-icon">⌂</span>
+                    Dashboard
+                </a>
+
+                <a href="/TrustedContacts" class="dashboard-nav-item">
+                    <span class="nav-icon">♡</span>
+                    Trusted Contacts
+                </a>
+
+                <a href="/emergency-services" class="dashboard-nav-item">
+                    <span class="nav-icon">◉</span>
+                    Emergency Services
+                </a>
+
+                <a href="/journeys" class="dashboard-nav-item">
+                    <span class="nav-icon">⌖</span>
+                    Journeys
+                </a>
+
+                <a href="/report-incident" class="dashboard-nav-item">
+                    <span class="nav-icon">▣</span>
+                    Reports
+                </a>
+
+                <a href="/danger-zones" class="dashboard-nav-item">
+                    <span class="nav-icon">⚠︎</span>
+                    Dangerous Locations
+                </a>
+
+            </nav>
+
+
+            <div class="dashboard-logout">
+                <a href="/logout">
+                    <span>↪</span>
+                    Log out
+                </a>
+            </div>
+
+        </aside>
+
+
+
+        <!-- =========================================
+             MAIN CONTENT
+             ========================================= -->
+
+        <main class="dashboard-main">
+
+
+            <!-- TOP BAR -->
+
+            <header class="dashboard-topbar">
+
+                <div>
+                    <h1>
+                        HELLO, <span>THERE!</span>
+                    </h1>
+
+                    <p>Your safety dashboard</p>
+                </div>
+
+
+                
+
+                
+
+            </header>
+
+
+
+            <!-- =========================================
+                 DASHBOARD GRID
+                 ========================================= -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- ==============================
+                     SHARE LOCATION
+                     ============================== -->
+
+                <section class="dashboard-panel location-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Share your location</h2>
+                            <p>Let your trusted contacts know where you are.</p>
+                        </div>
+
+                        <span class="panel-icon">⌖</span>
+                    </div>
+
+
+                    <div class="location-status">
+
+                        <div class="status-dot"></div>
+
+                        <span>
+                            Location sharing is available
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="dashboard-primary-button"
+                        onclick="shareLocation()">
+
+                        Share My Location
+
+                        <span>→</span>
+
+                    </button>
+
+                </section>
+
+
+
+                <!-- ==============================
+                     SAFETY STATUS
+                     ============================== -->
+
+                <section class="dashboard-panel safety-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Safety Status</h2>
+                            <p>Current protection overview</p>
+                        </div>
+
+                        <span class="panel-icon">♥</span>
+
+                    </div>
+
+
+
+					<div class="safety-circle" id="safety-status-circle">
+					    <strong id="safety-status-label">SAFE</strong>
+					    <span id="safety-status-detail">Right now</span>
+					</div>
+
+
+                </section>
+
+
+
+                <!-- ==============================
+                     EMERGENCY CONTACTS
+                     ============================== -->
+
+					 <section class="dashboard-panel contacts-panel">
+
+					     <div class="panel-heading">
+					         <div>
+					             <h2>Emergency Contacts</h2>
+					             <p>Your trusted people</p>
+					         </div>
+					         <span class="panel-icon">♧</span>
+					     </div>
+
+					     <div class="contact-list">
+
+							<div class="contact-item" th:each="contact : ${contacts}">
+							    <div class="contact-avatar" th:text="${#strings.substring(contact.contact_name, 0, 1)}">A</div>
+							    <div>
+							        <strong th:text="${contact.contact_name}">Name</strong>
+							        <span th:text="${contact.user_relationship}">Relationship</span>
+							    </div>
+							    <a th:href="'tel:' + ${contact.contact_phone}" class="contact-call-button">☎</a>
+							</div>
+
+					         <a href="/add-contact" class="contact-item">
+					             <div class="contact-avatar">+</div>
+					             <div>
+					                 <strong>Add a contact</strong>
+					                 <span>Keep someone close</span>
+					             </div>
+					             <button type="button">→</button>
+					         </a>
+
+					     </div>
+
+					 </section>
+
+
+
+                <!-- ==============================
+                     QUICK ACTIONS
+                     ============================== -->
+
+
+                       
+
+                   
+
+
+
+					<section class="dashboard-panel quick-panel">
+
+					    <div class="panel-heading">
+					        <div>
+					            <h2>Quick Actions</h2>
+					            <p>Things you may need</p>
+					        </div>
+					    </div>
+
+					    <div class="quick-actions">
+
+					        <!-- Opens nearby emergency services -->
+					        <button type="button"
+					                class="quick-action"
+					                onclick="window.location.href='/emergency-services'">
+					            <span>☎</span>
+					            <strong>Emergency</strong>
+					        </button>
+
+					        <!-- Uses your existing location function -->
+					        <button type="button"
+					                class="quick-action"
+					                onclick="shareLocation()">
+					            <span>⌖</span>
+					            <strong>Location</strong>
+					        </button>
+
+					        <!-- Opens the incident reporting page -->
+					        <button type="button"
+					                class="quick-action"
+					                onclick="window.location.href='/report-incident'">
+					            <span>⚑</span>
+					            <strong>Report</strong>
+					        </button>
+
+					    </div>
+
+					</section>
+
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     LOCATION SCRIPT
+     ========================================= -->
+
+<script>
+
+function shareLocation() {
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            fetch('/update-location', {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+
+                    lat: position.coords.latitude,
+
+                    lng: position.coords.longitude
+
+                })
+
+            }).then(response => {
+
+                if (response.ok) {
+
+                    alert("Location updated!");
+
+                } else {
+
+                    alert("Something went wrong.");
+
+                }
+
+            });
+
+        },
+
+        function(error) {
+
+            alert("Unable to access your location.");
+
+        }
+
+    );
+
+}
+
+</script>
+<script th:src="@{/js/overdue-alert.js}"></script>
+</body>
+
+</html>
